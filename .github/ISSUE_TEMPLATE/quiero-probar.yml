@@ -1,0 +1,33 @@
+name: 🧪 Quiero probar PAMPA
+description: Anotate como tester y contanos con qué equipo contás.
+title: "[Tester] "
+labels: ["tester"]
+body:
+  - type: markdown
+    attributes:
+      value: "¡Gracias! Con tus pruebas PAMPA mejora más rápido."
+  - type: input
+    id: equipo
+    attributes:
+      label: Computadora
+      description: Procesador, memoria, placa de video y versión de Windows.
+    validations:
+      required: true
+  - type: textarea
+    id: camaras
+    attributes:
+      label: Cámaras, micrófonos y placas de captura
+      description: Qué dispositivos podés usar para probar.
+  - type: input
+    id: obs
+    attributes:
+      label: Versión de OBS Studio instalada
+  - type: dropdown
+    id: uso
+    attributes:
+      label: ¿Para qué lo usarías?
+      options: [Escuela o institución, Iglesia o comunidad, Club o deporte, Radio o medio, Streaming personal, Otro]
+  - type: textarea
+    id: comentarios
+    attributes:
+      label: Comentarios
