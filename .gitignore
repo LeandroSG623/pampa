@@ -1,0 +1,7 @@
+target/
+estudio-portatil/
+*.pdb
+shots/
+rtmp-services/
+win-capture/
+*.pampa
