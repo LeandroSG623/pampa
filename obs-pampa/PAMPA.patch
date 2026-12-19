@@ -1,0 +1,104 @@
+diff --git a/frontend/OBSApp.cpp b/frontend/OBSApp.cpp
+--- a/frontend/OBSApp.cpp
++++ b/frontend/OBSApp.cpp
+@@ -380,7 +380,9 @@ void OBSApp::InitUserConfigDefaults()
+ 	config_set_default_string(userConfig, "General", "HotkeyFocusType", "NeverDisableHotkeys");
+ 
+ 	config_set_default_bool(userConfig, "BasicWindow", "PreviewEnabled", true);
+-	config_set_default_bool(userConfig, "BasicWindow", "PreviewProgramMode", false);
++	config_set_default_bool(userConfig, "BasicWindow", "PreviewProgramMode", true);
++	config_set_default_bool(userConfig, "BasicWindow", "gridMode", true);
++	config_set_default_string(userConfig, "Appearance", "Theme", "local.pampa.studio");
+ 	config_set_default_bool(userConfig, "BasicWindow", "SceneDuplicationMode", true);
+ 	config_set_default_bool(userConfig, "BasicWindow", "SwapScenesMode", true);
+ 	config_set_default_bool(userConfig, "BasicWindow", "SnappingEnabled", true);
+diff --git a/frontend/cmake/templates/ui-config.h.in b/frontend/cmake/templates/ui-config.h.in
+--- a/frontend/cmake/templates/ui-config.h.in
++++ b/frontend/cmake/templates/ui-config.h.in
+@@ -13,4 +13,4 @@
+ #define YOUTUBE_CLIENTID_HASH 0x@YOUTUBE_CLIENTID_HASH@
+ #define YOUTUBE_SECRET_HASH   0x@YOUTUBE_SECRET_HASH@
+ 
+-#define DEFAULT_THEME "com.obsproject.Yami.Original"
++#define DEFAULT_THEME "local.pampa.studio"
+diff --git a/frontend/widgets/OBSBasic.cpp b/frontend/widgets/OBSBasic.cpp
+--- a/frontend/widgets/OBSBasic.cpp
++++ b/frontend/widgets/OBSBasic.cpp
+@@ -47,6 +47,9 @@
+ #endif
+ #include <widgets/AudioMixer.hpp>
+ #include <widgets/OBSProjector.hpp>
++#include <QToolBar>
++#include <QLabel>
++#include <QPushButton>
+ 
+ #include <OBSStudioAPI.hpp>
+ #ifdef BROWSER_AVAILABLE
+@@ -138,6 +141,28 @@ OBSBasic::OBSBasic(QWidget *parent) : OBSMainWindow(parent), undo_s(ui), ui(new
+ 	api = InitializeAPIInterface(this);
+ 
+ 	ui->setupUi(this);
++	// PAMPA keeps the original actions, hotkeys and docking model.
++	auto *pampaBar = new QToolBar(QStringLiteral("PAMPA"), this);
++	pampaBar->setObjectName(QStringLiteral("pampaTools"));
++	pampaBar->setMovable(false);
++	pampaBar->setToolButtonStyle(Qt::ToolButtonTextOnly);
++	addToolBar(Qt::TopToolBarArea, pampaBar);
++	auto *wordmark = new QLabel(QStringLiteral("PAMPA"), pampaBar);
++	wordmark->setObjectName(QStringLiteral("pampaWordmark"));
++	pampaBar->addWidget(wordmark);
++	pampaBar->addAction(ui->actionNewSceneCollection);
++	pampaBar->addAction(ui->actionImportSceneCollection);
++	pampaBar->addAction(ui->actionExportSceneCollection);
++	pampaBar->addSeparator();
++	pampaBar->addAction(ui->actionAddScene);
++	auto *addInput = new QPushButton(QTStr("AddSource"), pampaBar);
++	addInput->setObjectName(QStringLiteral("pampaAdd"));
++	connect(addInput, &QPushButton::clicked, ui->actionAddSource, &QAction::trigger);
++	pampaBar->addWidget(addInput);
++	auto *stretch = new QWidget(pampaBar);
++	stretch->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
++	pampaBar->addWidget(stretch);
++	pampaBar->addAction(ui->action_Settings);
+ 	ui->previewDisabledWidget->setVisible(false);
+ 
+ 	/* Set up streaming connections */
+@@ -2021,7 +2046,7 @@ void OBSBasic::UpdateTitleBar()
+ 	name << " - " << Str("TitleBar.Profile") << ": " << profile;
+ 	name << " - " << Str("TitleBar.Scenes") << ": " << sceneCollection;
+ 
+-	setWindowTitle(QT_UTF8(name.str().c_str()));
++	setWindowTitle(QStringLiteral("PAMPA  ·  ") + QT_UTF8(name.str().c_str()));
+ }
+ 
+ OBSBasic *OBSBasic::Get()
+diff --git a/frontend/widgets/OBSBasic_StudioMode.cpp b/frontend/widgets/OBSBasic_StudioMode.cpp
+--- a/frontend/widgets/OBSBasic_StudioMode.cpp
++++ b/frontend/widgets/OBSBasic_StudioMode.cpp
+@@ -66,6 +66,8 @@ void OBSBasic::CreateProgramDisplay()
+ void OBSBasic::CreateProgramOptions()
+ {
+ 	programOptions = new QWidget();
++	programOptions->setObjectName(QStringLiteral("pampaSwitcher"));
++	programOptions->setMinimumWidth(152);
+ 	QVBoxLayout *layout = new QVBoxLayout();
+ 	layout->setSpacing(4);
+ 
+@@ -76,6 +78,7 @@ void OBSBasic::CreateProgramOptions()
+ 	mainButtonLayout->setSpacing(2);
+ 
+ 	transitionButton = new QPushButton(QTStr("Transition"));
++	transitionButton->setObjectName(QStringLiteral("pampaTake"));
+ 	transitionButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+ 
+ 	QHBoxLayout *quickTransitionsLayout = new QHBoxLayout();
+@@ -225,6 +228,9 @@ void OBSBasic::SetPreviewProgramMode(bool enabled)
+ 		programLabel = new QLabel(QTStr("StudioMode.ProgramSceneLabel"), this);
+ 		programLabel->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+ 		programLabel->setProperty("class", "label-preview-title");
++		programLabel->setObjectName(QStringLiteral("pampaProgram"));
++		programLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
++		ui->previewLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+ 
+ 		programWidget = new QWidget();
+ 		programLayout = new QVBoxLayout();

@@ -1,0 +1,58 @@
+@OBSThemeMeta {
+    name: 'PAMPA';
+    id: 'local.pampa.studio';
+    extends: 'com.obsproject.Yami';
+    author: 'PAMPA';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    --grey1: #718095;
+    --grey2: #586277;
+    --grey3: #495467;
+    --grey4: #3b414b;
+    --grey5: #2c313b;
+    --grey6: #1f232b;
+    --grey7: #14171d;
+    --grey8: #0c1016;
+    --white1: #edf2f9;
+    --white2: #dce3eb;
+    --white5: #a1acbb;
+    --blue1: #6edfd8;
+    --blue2: #27877f;
+    --blue3: #176965;
+    --blue4: #175453;
+    --blue5: #103c41;
+    --blue6: #102a31;
+    --red1: #ff8190;
+    --red2: #f4525b;
+    --red3: #c43748;
+    --green3: #993d7b;
+    --highlight_color: #44d1ca;
+    --list_item_bg_selected: #176965;
+    --list_item_bg_hover: #334755;
+    --input_border_focus: #44d1ca;
+    --tab_border_selected: #44d1ca;
+}
+
+QMainWindow, QMainWindow::separator { background-color: #14171d; }
+QDockWidget { color: #edf2f9; font-weight: 600; }
+QDockWidget::title { background: #1f232b; padding: 6px 10px; }
+QMenuBar, QStatusBar, QToolBar#pampaTools { background: #1f232b; color: #edf2f9; }
+QToolBar#pampaTools { border: none; padding: 7px 12px; spacing: 8px; }
+QToolBar#pampaTools QToolButton { padding: 6px 12px; border-radius: 4px; font-weight: 600; }
+QToolBar#pampaTools QToolButton:hover { background: #3b414b; }
+QLabel#pampaWordmark { color: #44d1ca; font-weight: 700; letter-spacing: 2px; padding: 0 18px 0 4px; font-size: 17px; }
+QLabel.label-preview-title, QLabel#pampaProgram { background: #993d7b; color: #ffffff; min-height: 30px; padding: 0 12px; border-radius: 3px; font-weight: 700; }
+QLabel#previewLabel { background: #68c7f8; color: #0b2133; min-height: 30px; padding: 0 12px; border-radius: 3px; font-weight: 700; }
+QWidget#pampaSwitcher { background: #14171d; }
+QWidget#pampaSwitcher QPushButton { background: #2c313b; min-height: 30px; font-weight: 600; border-radius: 4px; }
+QWidget#pampaSwitcher QPushButton:hover { background-color: #414c5b; }
+QWidget#pampaSwitcher QPushButton#pampaTake, QPushButton#modeSwitch:checked, QPushButton#pampaAdd { background-color: #44d1ca; color: #101b22; font-weight: 700; }
+QPushButton#recordButton.state-active, QPushButton#recordButton:checked { background: #c43748; color: #ffffff; }
+QPushButton#streamButton.state-active, QPushButton#virtualCamButton.state-active { background: #993d7b; color: #ffffff; }
+QPushButton#recordButton, QPushButton#streamButton, QPushButton#virtualCamButton, QPushButton#modeSwitch { min-height: 24px; }
+QListWidget#scenes::item { background: #2c313b; border: 1px solid #3b414b; border-radius: 4px; padding: 6px; margin: 2px; }
+QListWidget#scenes::item:selected { color: #0b2133; background: #68c7f8; border-color: #68c7f8; }
+QSlider.slider-tbar::handle:horizontal { background: #edf2f9; width: 14px; border-radius: 3px; }
+QSlider.slider-tbar::sub-page:horizontal { background: #44d1ca; }
